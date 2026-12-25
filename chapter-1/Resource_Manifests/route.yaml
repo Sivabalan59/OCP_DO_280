@@ -1,0 +1,16 @@
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: nginx-svc
+  labels:
+    app: nginx
+spec:
+  host: prod-1.apps.ns-test.cloud-lab.j2ctechnologies.intern
+  to:
+    kind: Service
+    name: nginx-svc
+    weight: 100
+  port:
+    targetPort: 80
+  tls:
+    termination: edge
